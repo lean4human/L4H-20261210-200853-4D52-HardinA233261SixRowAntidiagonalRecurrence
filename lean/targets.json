@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-200853-4D52-HardinA233261SixRowAntidiagonalRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $m\\ge 1$, let $a(m)$ be the number of individual arrays of size $6\\times m$ satisfying the conditions below. Prove the following equality over the integers for every integer $n>16$.\n\n$$\n\\begin{aligned}\na(n)={}& 1984a(n-1) - 1282048a(n-2) \\\\\n&+ 346292224a(n-3) - 27028094976a(n-4) - 6584184864768a(n-5) \\\\\n&+ 1907721393668096a(n-6) - 214149680718675968a(n-7) \\\\\n&+ 12624715655426342912a(n-8) - 384499321786383466496a(n-9) \\\\\n&+ 4759259971017064316928a(n-10).\n\\end{aligned}\n$$",
+          "title": "Hardin’s six-row antidiagonal array recurrence conjecture (OEIS A233261)",
+          "value": "The recurrence determines the counts at every width from 17 onward from the ten counts at widths 7 through 16."
+        },
+        "zh": {
+          "statement": "对每个整数 $m\\ge 1$，令 $a(m)$ 为满足下列条件的 $6\\times m$ 数组的个数，每个数组分别计数。证明对每个整数 $n>16$，下列等式在整数中成立。\n\n$$\n\\begin{aligned}\na(n)={}& 1984a(n-1) - 1282048a(n-2) \\\\\n&+ 346292224a(n-3) - 27028094976a(n-4) - 6584184864768a(n-5) \\\\\n&+ 1907721393668096a(n-6) - 214149680718675968a(n-7) \\\\\n&+ 12624715655426342912a(n-8) - 384499321786383466496a(n-9) \\\\\n&+ 4759259971017064316928a(n-10).\n\\end{aligned}\n$$",
+          "title": "Hardin 的六行反对角线数组计数递推猜想（OEIS A233261）",
+          "value": "由宽度为 7 至 16 的十个计数，这条递推可以确定宽度从 17 起的所有计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A233261, revision 8 (25 September 2024), NAME (%N), OFFSET (%O) 1,1 and FORMULA (%F), the line beginning “Empirical: a(n) = 1984*a(n-1)” and ending “for n>16”.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin authored the sequence entry, which labels the recurrence empirical. Trureturing proves the full recurrence for the literal counts at every integer n > 16 in D5.S3.Combinatorics.TraceAvoidingArrays.Recurrence.HardinA233261Literal.result, commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+        "revision": "7b9d6605fddffea939376bc1eadb58929717537e",
+        "sha256": "2163b7360245baa397bb9ca277d9cddc6e328539d8efc4b077cf0cd05dbed2f8"
+      },
+      "state": "preparing",
+      "target_digest": "4a2db766111b366e953c6612d1fc3c22ff66f4b2c8e9fa2d19e17c1ac31f6999"
+    }
+  }
 }
