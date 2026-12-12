@@ -31,8 +31,8 @@
         "locator": "A233261, revision eight, dated September 25, 2024. See the sequence name, offset and the sole formula labeled empirical. This ten-lag recurrence applies to integer widths from seventeen onward.",
         "path": "README.md",
         "prior_credit": "R. H. Hardin is credited as the author of the original OEIS entry, which labels the recurrence empirical. The cited Trureturing theorem proves the full ten-lag recurrence for the individual array counts at every integer width from seventeen onward.",
-        "revision": "572ff4167604910d69e99f30f9143840dd6860de",
-        "sha256": "24fa929919fac7ffe5ae346da33318c1865cc7f23224bba784031898a7fbda1b"
+        "revision": "c4441bb9f3416d86f78d0ec7963f6da3dde95a69",
+        "sha256": "7d79787c750d1ea0692c3e64133e6989e6ce4185b5254030b28c481211e0c484"
       },
       "state": "preparing",
       "target_digest": "4a2db766111b366e953c6612d1fc3c22ff66f4b2c8e9fa2d19e17c1ac31f6999"
