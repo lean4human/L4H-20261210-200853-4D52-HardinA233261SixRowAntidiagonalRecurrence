@@ -43,7 +43,7 @@ Location: A233261, revision eight, dated September 25, 2024. See the sequence na
 
 R. H. Hardin is credited as the author of the original OEIS entry, which labels the recurrence empirical. The cited Trureturing theorem proves the full ten-lag recurrence for the individual array counts at every integer width from seventeen onward.
 
-Previous manuscript commit: `7b9d6605fddffea939376bc1eadb58929717537e`
+Previous manuscript commit: `572ff4167604910d69e99f30f9143840dd6860de`
 
 ## 中文题面
 
@@ -58,6 +58,15 @@ a(n)={}& 1984a(n-1) - 1282048a(n-2) \\
 &+ 4759259971017064316928a(n-10).
 \end{aligned}
 $$
+
+## 中文假设
+
+对每个整数 $m\ge 1$，数组 $A$ 的行编号为 $0,\ldots,5$，列编号为 $0,\ldots,m-1$，元素取自 $\{0,1,2,3,4,5\}$。数组满足以下条件。
+
+- $A(0,0)=0$。
+- 若 $0\le r<6$ 且 $0\le j<m-1$，则 $(r,j)$ 和 $(r,j+1)$ 处的元素互异，且其和不等于 $5$。
+- 若 $0\le r<5$ 且 $0\le j<m-1$，则 $(r,j+1)$ 和 $(r+1,j)$ 处的两个元素互异，且其和不等于五。
+- 按行优先顺序（即按 $rm+j$ 递增排列），每个 $2$、$3$ 或 $4$ 之前都出现过 $1$，每个 $3$ 之前也都出现过 $2$。允许某些颜色缺席。
 
 ## 中文来源说明
 
