@@ -28,11 +28,11 @@
         "authors": [
           "R. H. Hardin"
         ],
-        "locator": "A233261, revision 8 (25 September 2024), NAME (%N), OFFSET (%O) 1,1 and FORMULA (%F), the line beginning “Empirical: a(n) = 1984*a(n-1)” and ending “for n>16”.",
+        "locator": "A233261, revision eight, dated September 25, 2024. See the sequence name, offset and the sole formula labeled empirical. This ten-lag recurrence applies to integer widths from seventeen onward.",
         "path": "README.md",
-        "prior_credit": "R. H. Hardin authored the sequence entry, which labels the recurrence empirical. Trureturing proves the full recurrence for the literal counts at every integer n > 16 in D5.S3.Combinatorics.TraceAvoidingArrays.Recurrence.HardinA233261Literal.result, commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
-        "revision": "7b9d6605fddffea939376bc1eadb58929717537e",
-        "sha256": "2163b7360245baa397bb9ca277d9cddc6e328539d8efc4b077cf0cd05dbed2f8"
+        "prior_credit": "R. H. Hardin is credited as the author of the original OEIS entry, which labels the recurrence empirical. The cited Trureturing theorem proves the full ten-lag recurrence for the individual array counts at every integer width from seventeen onward.",
+        "revision": "572ff4167604910d69e99f30f9143840dd6860de",
+        "sha256": "24fa929919fac7ffe5ae346da33318c1865cc7f23224bba784031898a7fbda1b"
       },
       "state": "preparing",
       "target_digest": "4a2db766111b366e953c6612d1fc3c22ff66f4b2c8e9fa2d19e17c1ac31f6999"
