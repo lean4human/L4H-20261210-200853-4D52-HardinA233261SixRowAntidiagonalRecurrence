@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At width one the domain contains the six cells in column zero. The source offset starts at one.",
+      "clause": "array-domain",
+      "conclusion": "The array type permits every assignment of the six allowed values to the rectangle before legality is imposed.",
+      "definitions": "The product of finite row and column types indexes the rectangle, and a finite type with six elements models the entries.",
+      "dependencies": "Finite types provide inclusive zero-based enumerations of rows, columns and entry values.",
+      "hypotheses": "Positivity of the width gives the column range from zero through the width minus one.",
+      "nonvacuity": "The all-zero assignment belongs to the underlying function type at each width, and legality is checked separately.",
+      "quantifiers": "For any positive integer width, every cell of every candidate array lies in a six-row rectangle.",
+      "scope_and_credit": "Hardin specifies exactly six rows and six allowed values in the sequence name.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one is in the sequence domain. The recurrence itself uses widths starting at seven.",
+      "clause": "finite-count",
+      "conclusion": "Each legal function contributes one to the count for its width. The resulting natural count is cast to an integer in the recurrence.",
+      "definitions": "The function named a filters the finite universe of arrays by the legality predicate and takes its cardinality in the natural numbers.",
+      "dependencies": "Finite enumeration of functions and the decidability of the legality predicate support the filter and its cardinality.",
+      "hypotheses": "Each counted function satisfies the corner, both types of neighbour restriction and both precedence implications.",
+      "nonvacuity": "Alternating all-zero and all-one columns give a legal array at every positive width, so the counted domain has a witness.",
+      "quantifiers": "At each positive width the finite universe ranges over all functions of that width.",
+      "scope_and_credit": "The literal array count comes from Hardin’s sequence name and uses the stated row-major colour conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width one the witness is the sole column and the corner restriction still applies.",
+      "clause": "top-left-zero",
+      "conclusion": "The existential column test in the legality predicate fixes the top-left value to zero.",
+      "definitions": "Row zero is the first finite row. The finite column with natural value zero is the first column.",
+      "dependencies": "The corner test uses finite column values and equality of entries in the six-element value type.",
+      "hypotheses": "Every positive width contains a unique column whose natural value is zero.",
+      "nonvacuity": "An all-zero first column extends to a legal array by alternating it with all-one columns.",
+      "quantifiers": "The requirement applies to every counted array and specifies its single upper-left cell.",
+      "scope_and_credit": "The corner condition is explicitly present in Hardin’s sequence name.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All six rows participate. At width one there are no adjacent-column indices.",
+      "clause": "horizontal-bonds",
+      "conclusion": "The entries differ and the sum of their natural values differs from five, which excludes complementary colours.",
+      "definitions": "Equal row indices and consecutive columns select exactly the horizontal neighbours.",
+      "dependencies": "The disjunction in the legality predicate includes its equal-row branch, with both inequalities enforced there.",
+      "hypotheses": "The column successor must still be inside the width and the two finite row indices must be equal.",
+      "nonvacuity": "In an array of width at least two with alternating zero and one columns, each horizontal pair is distinct with sum one.",
+      "quantifiers": "For every row and every column with a right neighbour, the horizontal test uses both entries in that row.",
+      "scope_and_credit": "The horizontal restrictions come from the no-self and no-complement adjacencies in Hardin’s sequence name.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last upper row is four, paired with lower row five. At width one the adjacent-column premise has no instance.",
+      "clause": "antidiagonal-bonds",
+      "conclusion": "The left lower and right upper entries differ, and the sum of their natural values differs from five.",
+      "definitions": "The Lean relation selects a left cell one row below the right cell. Taking the right row as the manuscript row gives the stated antidiagonal pair.",
+      "dependencies": "The legality predicate uses the successor relation on natural row values and the natural values of the two entries.",
+      "hypotheses": "The right column is in bounds and both rows are among the six possible row indices.",
+      "nonvacuity": "At widths of at least two, alternating zero and one columns supply antidiagonal witnesses with distinct adjacent values and sum one.",
+      "quantifiers": "Every upper row from zero through four is tested at every successive-column pair.",
+      "scope_and_credit": "The descending-from-right direction implements Hardin’s antidiagonal rule while the equal-row branch implements the other stated bond.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An absent trigger colour contributes no occurrence to check. Strict order excludes the current cell as a witness.",
+      "clause": "earlier-one",
+      "conclusion": "The witness cell carries colour one and its row-major rank is strictly less than the rank of the current cell.",
+      "definitions": "The natural-number row-major rank multiplies the row by the width and then adds the column.",
+      "dependencies": "The definition named normal uses the natural ranks of two finite cell indices and the finite value type.",
+      "hypotheses": "The first implication fires when the value of the current cell is two, three or four.",
+      "nonvacuity": "A width-one column beginning with zero, one and two and ending with zeros gives an actual triggered occurrence with an earlier one.",
+      "quantifiers": "Every occurrence of colour two, three or four requires some earlier cell of colour one.",
+      "scope_and_credit": "The first precedence clause spells out Hardin’s requirement that one appear before two, three and four in row-major order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If three is absent the second implication is vacuous throughout the array. The earlier cell can lie in a previous row.",
+      "clause": "earlier-two",
+      "conclusion": "A strictly earlier cell carrying colour two witnesses the second precedence condition for the current three.",
+      "definitions": "The natural-number row-major rank multiplies the row by the width and then adds the column.",
+      "dependencies": "The second normal implication uses the same strict natural-rank comparison as the first one.",
+      "hypotheses": "At colour three this implication and the separate earlier-one implication both apply.",
+      "nonvacuity": "A width-one column starting with zero, one, two and three and ending with zeros satisfies both precedence tests nonvacuously.",
+      "quantifiers": "Every occurrence of colour three requires some earlier cell of colour two.",
+      "scope_and_credit": "The second precedence clause matches Hardin’s explicit condition that two appear before three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Seventeen is the first tested width and its tenth lag is seven. Sixteen falls outside the declared range.",
+      "clause": "integer-onset",
+      "conclusion": "The equality is required at seventeen and every higher integer, with all ten lagged widths in the positive sequence domain.",
+      "definitions": "The bound on the integer index selects the onset specified by the empirical formula.",
+      "dependencies": "Integer order and exact conversion at positive widths justify the correspondence between the target index and finite array widths.",
+      "hypotheses": "Lean’s premise places sixteen strictly below the integer index.",
+      "nonvacuity": "The integer seventeen satisfies the premise and all terms in its recurrence count positive-width arrays.",
+      "quantifiers": "The recurrence is universally quantified over integer widths strictly greater than sixteen.",
+      "scope_and_credit": "Hardin specifies the onset in the empirical formula. The cited theorem proves the same unbounded range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first applicable width the right side uses widths sixteen down to seven. Each counted width remains positive.",
+      "clause": "integer-recurrence",
+      "conclusion": "The equality is in the integers, with all ten signs, decimal coefficients and lag positions matching the original formula in order.",
+      "definitions": "On the left is the count at the current width. On the right are the counts at each of the ten preceding widths.",
+      "dependencies": "The target applies integer arithmetic to finite cardinalities. The fixed upstream result supplies a proof of this complete identity.",
+      "hypotheses": "The only index premise is that the integer width exceeds sixteen. Each count uses the previously specified legal arrays.",
+      "nonvacuity": "The bound is satisfied by seventeen and arbitrarily large integers. Positive-width legal arrays exist at every argument of the identity.",
+      "quantifiers": "A single identity with ten fixed signed coefficients is required at every integer index from seventeen onward.",
+      "scope_and_credit": "The array rules and empirical assertion are credited to Hardin. The fixed Trureturing theorem gives the later full proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca51fd8c669b60b223ca012a417fd1eb96deca018544145f58baade1f492288f",
+  "repository": "lean4human/L4H-20261210-200853-4D52-HardinA233261SixRowAntidiagonalRecurrence",
+  "reviewer_operation": "site-review-9apIRRMq-QFPdgiBwypDOLVCr5E6cub1SFwZhMRsFIQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry names all array conditions, starts its indexing at one and identifies the sequence as row six of the parent table. Its formula section contains one empirical assertion. The two frozen statements and their assumptions account for the complete named array domain, individual counts, both types of adjacency and both strict precedence rules. The integer equality includes every signed coefficient at its corresponding lag and applies to every width from seventeen onward. The examples and table link document sequence values. The separate dossier follow-ups concern minimal order, earlier onset and other row counts. The frozen target has exactly the range of Hardin’s recorded assertion.",
+  "source_digest": "7d79787c750d1ea0692c3e64133e6989e6ce4185b5254030b28c481211e0c484",
+  "target_id": "proposition"
+}

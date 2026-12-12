@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $m\\ge 1$, an array $A$ has rows $0,\\ldots,5$, columns $0,\\ldots,m-1$ and entries in $\\{0,1,2,3,4,5\\}$. It must satisfy these conditions.",
+      "id": "array-domain",
+      "lean_fragment": "def HardinA233261Target.Legal {n : ℕ} (A : Fin 6 × Fin n → Fin 6) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $m\\ge 1$, let $a(m)$ be the number of individual arrays of size $6\\times m$ satisfying the conditions below. Prove the following equality over the integers for every integer $n>16$.",
+      "id": "finite-count",
+      "lean_fragment": "def HardinA233261Target.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 6 × Fin n → Fin 6 => HardinA233261Target.Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $A(0,0)=0$.",
+      "id": "top-left-zero",
+      "lean_fragment": "  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $0\\le r<6$ and $0\\le j<m-1$, the entries at $(r,j)$ and $(r,j+1)$ are distinct and their sum differs from $5$.",
+      "id": "horizontal-bonds",
+      "lean_fragment": "    (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 6),\n      (r = s ∨ r.val = s.val + 1) →\n      A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n        (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧ HardinA233261Target.normal A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $0\\le r<6$ and $0\\le j<m-1$, the entries at $(r,j)$ and $(r,j+1)$ are distinct and their sum differs from $5$.\n- For $0\\le r<5$ and $0\\le j<m-1$, the same condition holds for $(r,j+1)$ and $(r+1,j)$.",
+      "id": "antidiagonal-bonds",
+      "lean_fragment": "    (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 6),\n      (r = s ∨ r.val = s.val + 1) →\n      A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n        (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧ HardinA233261Target.normal A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- In row-major order (increasing $rm+j$), each occurrence of $2$, $3$ or $4$ has an earlier $1$, and each occurrence of $3$ has an earlier $2$. Colours may be absent.",
+      "id": "earlier-one",
+      "lean_fragment": "  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- In row-major order (increasing $rm+j$), each occurrence of $2$, $3$ or $4$ has an earlier $1$, and each occurrence of $3$ has an earlier $2$. Colours may be absent.",
+      "id": "earlier-two",
+      "lean_fragment": "    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $m\\ge 1$, let $a(m)$ be the number of individual arrays of size $6\\times m$ satisfying the conditions below. Prove the following equality over the integers for every integer $n>16$.",
+      "id": "integer-onset",
+      "lean_fragment": "  ∀ n : ℤ, 16 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $m\\ge 1$, let $a(m)$ be the number of individual arrays of size $6\\times m$ satisfying the conditions below. Prove the following equality over the integers for every integer $n>16$.\n\n$$\n\\begin{aligned}\na(n)={}& 1984a(n-1) - 1282048a(n-2) \\\\\n&+ 346292224a(n-3) - 27028094976a(n-4) - 6584184864768a(n-5) \\\\\n&+ 1907721393668096a(n-6) - 214149680718675968a(n-7) \\\\\n&+ 12624715655426342912a(n-8) - 384499321786383466496a(n-9) \\\\\n&+ 4759259971017064316928a(n-10).\n\\end{aligned}\n$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℤ, 16 < n →\n    (HardinA233261Target.a n.toNat : ℤ) =\n      1984 * (HardinA233261Target.a (n - 1).toNat : ℤ) -\n      1282048 * (HardinA233261Target.a (n - 2).toNat : ℤ) +\n      346292224 * (HardinA233261Target.a (n - 3).toNat : ℤ) -\n      27028094976 * (HardinA233261Target.a (n - 4).toNat : ℤ) -\n      6584184864768 * (HardinA233261Target.a (n - 5).toNat : ℤ) +\n      1907721393668096 * (HardinA233261Target.a (n - 6).toNat : ℤ) -\n      214149680718675968 * (HardinA233261Target.a (n - 7).toNat : ℤ) +\n      12624715655426342912 * (HardinA233261Target.a (n - 8).toNat : ℤ) -\n      384499321786383466496 * (HardinA233261Target.a (n - 9).toNat : ℤ) +\n      4759259971017064316928 * (HardinA233261Target.a (n - 10).toNat : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c4441bb9f3416d86f78d0ec7963f6da3dde95a69",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the literal arrays, their local restrictions and their row-major precedence rules. It states the complete ten-lag integer equality for every width from seventeen onward.",
+      "credit": "R. H. Hardin is credited for the OEIS entry, dated December 6, 2013. Revision eight lists the empirical recurrence. The pinned Trureturing result is the later formal proof.",
+      "motivation": "Hardin’s OEIS entry records an empirical recurrence for the counts of six-row arrays. The ten preceding counts determine each count from width seventeen onward.",
+      "statement": "For each integer $m\\ge 1$, let $a(m)$ be the number of individual arrays of size $6\\times m$ satisfying the conditions below. Prove the following equality over the integers for every integer $n>16$.\n\n$$\n\\begin{aligned}\na(n)={}& 1984a(n-1) - 1282048a(n-2) \\\\\n&+ 346292224a(n-3) - 27028094976a(n-4) - 6584184864768a(n-5) \\\\\n&+ 1907721393668096a(n-6) - 214149680718675968a(n-7) \\\\\n&+ 12624715655426342912a(n-8) - 384499321786383466496a(n-9) \\\\\n&+ 4759259971017064316928a(n-10).\n\\end{aligned}\n$$",
+      "title": "Hardin’s six-row antidiagonal array recurrence conjecture (OEIS A233261)"
+    },
+    "zh": {
+      "contribution": "Lean 目标逐个计数满足左上角、相邻限制和行优先先后规则的六行数组，并写出从十七起每个整数宽度上的完整十项滞后递推等式。",
+      "credit": "整数数列在线百科全书条目署名为 R. H. Hardin，署名日期为二零一三年十二月六日。第八版载有经验递推，之后的完整形式化证明见 Trureturing 固定声明。",
+      "motivation": "Hardin 的整数数列条目记录了六行数组计数的经验递推。每个从十七起的宽度，其计数由前十个宽度的计数确定。",
+      "statement": "对每个整数 $m\\ge 1$，令 $a(m)$ 为满足下列条件的 $6\\times m$ 数组的个数，每个数组分别计数。证明对每个整数 $n>16$，下列等式在整数中成立。\n\n$$\n\\begin{aligned}\na(n)={}& 1984a(n-1) - 1282048a(n-2) \\\\\n&+ 346292224a(n-3) - 27028094976a(n-4) - 6584184864768a(n-5) \\\\\n&+ 1907721393668096a(n-6) - 214149680718675968a(n-7) \\\\\n&+ 12624715655426342912a(n-8) - 384499321786383466496a(n-9) \\\\\n&+ 4759259971017064316928a(n-10).\n\\end{aligned}\n$$",
+      "title": "Hardin 的六行反对角线数组计数递推猜想（OEIS A233261）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-200853-4D52-HardinA233261SixRowAntidiagonalRecurrence",
+  "review_scope": {
+    "boundary_cases": "A width of one has the top-left entry and row-major rules but no adjacent columns. At the first recurrence index, seventeen, the tenth lag still has positive width seven.",
+    "correspondence": {
+      "conclusion": "The count at every eligible width equals the stated signed linear combination of the counts at the ten preceding widths, with arithmetic in the integers.",
+      "correspondence": "Horizontal and antidiagonal neighbours are expressed using consecutive columns and the corresponding row relation. Each signed coefficient and lag agrees with the original formula.",
+      "definitions": "Finite row, column and value types model the arrays. Legality combines the first entry, bonds and strict row-major precedence. Cardinality counts each legal array once.",
+      "hypotheses": "The recurrence assumes only an integer index above sixteen. The restrictions on arrays occur inside the finite count at each width.",
+      "reviewer": "site-review-9apIRRMq-QFPdgiBwypDOLVCr5E6cub1SFwZhMRsFIQ",
+      "scope": "The proposition concerns the sixth row of the parent table and the exact onset stated in the sequence entry. The dossier identifies later follow-ups on minimal order, earlier onset and other row counts.",
+      "source_statement": "The sequence name and offset define the positive-width count, and the sole empirical formula states the ten-lag recurrence for widths above sixteen."
+    },
+    "dependencies": "The frozen target uses Mathlib for finite functions, decidability, cardinality and integer arithmetic. The OEIS entry supplies the question, and the pinned Trureturing declaration supplies the later proof.",
+    "domains": "Positive integer widths determine finite column types. The six rows and six values start at zero. Natural cardinalities are coerced to integers in the identity.",
+    "nonvacuity": "Alternating columns filled entirely with zeros and ones supply legal arrays at every positive width. The recurrence premise is satisfied at seventeen and every larger integer.",
+    "preparer": "site-publication-c4441bb9f3416d86f78d0ec7963f6da3dde95a69",
+    "reviewer": "site-review-9apIRRMq-QFPdgiBwypDOLVCr5E6cub1SFwZhMRsFIQ",
+    "source_sha256": "7d79787c750d1ea0692c3e64133e6989e6ce4185b5254030b28c481211e0c484",
+    "target_digest": "4a2db766111b366e953c6612d1fc3c22ff66f4b2c8e9fa2d19e17c1ac31f6999"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A233261, revision eight, dated September 25, 2024. See the sequence name, offset and the sole formula labeled empirical. This ten-lag recurrence applies to integer widths from seventeen onward.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited as the author of the original OEIS entry, which labels the recurrence empirical. The cited Trureturing theorem proves the full ten-lag recurrence for the individual array counts at every integer width from seventeen onward.",
+    "revision": "c4441bb9f3416d86f78d0ec7963f6da3dde95a69",
+    "sha256": "7d79787c750d1ea0692c3e64133e6989e6ce4185b5254030b28c481211e0c484"
+  },
+  "source_digest": "7d79787c750d1ea0692c3e64133e6989e6ce4185b5254030b28c481211e0c484",
+  "sources": {
+    "README.md": {
+      "sha256": "7d79787c750d1ea0692c3e64133e6989e6ce4185b5254030b28c481211e0c484"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Row-major precedence for the specified colours whenever they occur. -/\ndef HardinA233261Target.normal {n : ℕ} (A : Fin 6 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)\n\n/-- The top-left entry is zero and horizontal and antidiagonal neighbours\n    have distinct values with sum different from five. -/\ndef HardinA233261Target.Legal {n : ℕ} (A : Fin 6 × Fin n → Fin 6) : Prop :=\n  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧\n    (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 6),\n      (r = s ∨ r.val = s.val + 1) →\n      A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n        (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧ HardinA233261Target.normal A\n\nprivate instance {n : ℕ} (A : Fin 6 × Fin n → Fin 6) :\n    Decidable (HardinA233261Target.normal A) := inferInstanceAs (Decidable (∀ _, _ ∧ _))\n\nprivate instance {n : ℕ} (A : Fin 6 × Fin n → Fin 6) :\n    Decidable (HardinA233261Target.Legal A) := inferInstanceAs (Decidable (_ ∧ _ ∧ _))\n\n/-- The number of individual arrays satisfying the rules. -/\ndef HardinA233261Target.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 6 × Fin n → Fin 6 => HardinA233261Target.Legal A)).card\n\n/-- The empirical recurrence in OEIS A233261 at every integer width above sixteen. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℤ, 16 < n →\n    (HardinA233261Target.a n.toNat : ℤ) =\n      1984 * (HardinA233261Target.a (n - 1).toNat : ℤ) -\n      1282048 * (HardinA233261Target.a (n - 2).toNat : ℤ) +\n      346292224 * (HardinA233261Target.a (n - 3).toNat : ℤ) -\n      27028094976 * (HardinA233261Target.a (n - 4).toNat : ℤ) -\n      6584184864768 * (HardinA233261Target.a (n - 5).toNat : ℤ) +\n      1907721393668096 * (HardinA233261Target.a (n - 6).toNat : ℤ) -\n      214149680718675968 * (HardinA233261Target.a (n - 7).toNat : ℤ) +\n      12624715655426342912 * (HardinA233261Target.a (n - 8).toNat : ℤ) -\n      384499321786383466496 * (HardinA233261Target.a (n - 9).toNat : ℤ) +\n      4759259971017064316928 * (HardinA233261Target.a (n - 10).toNat : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "4a2db766111b366e953c6612d1fc3c22ff66f4b2c8e9fa2d19e17c1ac31f6999"
+  },
+  "target_id": "proposition"
+}
