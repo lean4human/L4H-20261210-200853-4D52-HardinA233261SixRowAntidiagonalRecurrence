@@ -24,6 +24,30 @@
           "value": "由宽度为 7 至 16 的十个计数，这条递推可以确定宽度从 17 起的所有计数。"
         }
       },
+      "review": {
+        "boundary_cases": "A width of one has the top-left entry and row-major rules but no adjacent columns. At the first recurrence index, seventeen, the tenth lag still has positive width seven.",
+        "correspondence": {
+          "conclusion": "The count at every eligible width equals the stated signed linear combination of the counts at the ten preceding widths, with arithmetic in the integers.",
+          "correspondence": "Horizontal and antidiagonal neighbours are expressed using consecutive columns and the corresponding row relation. Each signed coefficient and lag agrees with the original formula.",
+          "definitions": "Finite row, column and value types model the arrays. Legality combines the first entry, bonds and strict row-major precedence. Cardinality counts each legal array once.",
+          "hypotheses": "The recurrence assumes only an integer index above sixteen. The restrictions on arrays occur inside the finite count at each width.",
+          "reviewer": "site-review-9apIRRMq-QFPdgiBwypDOLVCr5E6cub1SFwZhMRsFIQ",
+          "scope": "The proposition concerns the sixth row of the parent table and the exact onset stated in the sequence entry. The dossier identifies later follow-ups on minimal order, earlier onset and other row counts.",
+          "source_statement": "The sequence name and offset define the positive-width count, and the sole empirical formula states the ten-lag recurrence for widths above sixteen."
+        },
+        "dependencies": "The frozen target uses Mathlib for finite functions, decidability, cardinality and integer arithmetic. The OEIS entry supplies the question, and the pinned Trureturing declaration supplies the later proof.",
+        "domains": "Positive integer widths determine finite column types. The six rows and six values start at zero. Natural cardinalities are coerced to integers in the identity.",
+        "evidence": {
+          "audit_sha256": "b9024035af69dc04ea550c85d1677419f8984f1f193f9be5d8aced65fe3ff7ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ca51fd8c669b60b223ca012a417fd1eb96deca018544145f58baade1f492288f"
+        },
+        "nonvacuity": "Alternating columns filled entirely with zeros and ones supply legal arrays at every positive width. The recurrence premise is satisfied at seventeen and every larger integer.",
+        "preparer": "site-publication-c4441bb9f3416d86f78d0ec7963f6da3dde95a69",
+        "reviewer": "site-review-9apIRRMq-QFPdgiBwypDOLVCr5E6cub1SFwZhMRsFIQ",
+        "source_sha256": "7d79787c750d1ea0692c3e64133e6989e6ce4185b5254030b28c481211e0c484",
+        "target_digest": "4a2db766111b366e953c6612d1fc3c22ff66f4b2c8e9fa2d19e17c1ac31f6999"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "c4441bb9f3416d86f78d0ec7963f6da3dde95a69",
         "sha256": "7d79787c750d1ea0692c3e64133e6989e6ce4185b5254030b28c481211e0c484"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4a2db766111b366e953c6612d1fc3c22ff66f4b2c8e9fa2d19e17c1ac31f6999"
     }
   }
